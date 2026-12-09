@@ -44,10 +44,38 @@ footer{text-align:center;padding:22px 20px 30px;font-size:13px;opacity:.7;line-h
 <div class="card"><div class="ico" style="background:#1aa6e8"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#fff"/></svg></div><h3>Pre-approved for the month</h3><p>Approved once. No waiting on each post. Post when you want.</p></div>
 <div class="card"><div class="ico" style="background:#13b87a"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Simple rules, safe groups</h3><p>No spam, nothing adult or illegal, no scams. Breaking the rules ends access.</p></div>
 <div class="card"><div class="ico" style="background:#6a11cb"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 3h9l9 9-9 9-9-9z" fill="#fff"/><circle cx="8" cy="8" r="1.8" fill="#6a11cb"/></svg></div><h3>We refer and tag you</h3><p>If a relevant enquiry reaches us, we will refer and tag you when it fits.</p></div>
-<div class="card"><div class="ico" style="background:#ff2d87"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z" fill="#fff"/></svg></div><h3>Only $29</h3><p>One month, one simple price. Only 1 spot left.</p></div>
+<div class="card"><div class="ico" style="background:#ff2d87"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 2l3 7 7 .6-5.3 4.7 1.7 7.2L12 17.8 5.6 21.5l1.7-7.2L2 9.6 9 9z" fill="#fff"/></svg></div><h3>Only $29</h3><p>One month, one simple price. Only 1 spot left this month.</p></div>
 </div></div></section>
 <section class="steps"><div class="wrap"><h2>How it works</h2><ol>
 <li>Reserve your spot on Gumroad</li><li>Join the groups (list sent after purchase)</li><li>Send your profile and payment proof on WhatsApp +919137463689 (or email engagehubtique@gmail.com)</li><li>Get pre-approved</li><li>Post unlimited for the month</li></ol></div></section>
 <section class="cta"><div class="wrap"><h2>Ready to be seen?</h2><a class="btn" href="https://engagehubtique.gumroad.com/l/kjawmj">Reserve my spot, $29</a></div></section>
 <footer>Engage Hubtique</footer>
+<script>
+(function(){
+var GA='G-CPJ7Z613SR',KEY='eh_join_consent';
+function choice(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function save(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function loadGA(){
+ if(window.__gaLoaded)return;window.__gaLoaded=true;
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+ gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false});
+ var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);
+}
+function clearGA(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n==='_ga'||n.indexOf('_ga_')===0){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain='+location.hostname}})}
+window.__trackJoin=function(name,params){try{if(window.gtag&&choice()&&choice().analytics)window.gtag('event',name,params||{})}catch(e){}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="gumroad.com"]');if(a)window.__trackJoin('gumroad_reserve_click',{link:a.href})});
+function banner(){
+ if(document.getElementById('eh-join-consent'))return;
+ var d=document.createElement('div');d.id='eh-join-consent';
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:520px;margin:0 auto;background:#1b1340;color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;box-shadow:0 8px 30px rgba(0,0,0,.35);font-family:Inter,system-ui,Arial,sans-serif';
+ d.innerHTML='<div style="margin-bottom:10px">We use essential cookies to keep this page working, and optional analytics cookies to understand visits. Accept analytics?</div><div><button type="button" id="eh-ja" style="background:#ffe14d;color:#1b1340;border:0;border-radius:9px;padding:9px 16px;font-weight:800;margin-right:8px;cursor:pointer">Accept</button><button type="button" id="eh-jr" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer">Reject</button></div>';
+ document.body.appendChild(d);
+ d.querySelector('#eh-ja').addEventListener('click',function(){save({analytics:true});d.remove();loadGA()});
+ d.querySelector('#eh-jr').addEventListener('click',function(){save({analytics:false});d.remove()});
+}
+var c=choice();
+if(c===null){banner()}else if(c.analytics){loadGA()}
+})();
+</script>
 </body></html>
